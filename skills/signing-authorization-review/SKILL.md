@@ -1,6 +1,6 @@
 ---
 name: signing-authorization-review
-description: Use when designing or reviewing who may sign what, how a signature or grant authorizes an action, and how it is revoked, retried or replayed, in wallets, signing services, delegated agents or OAuth-style grants. Not for plain login sessions with no authority over value.
+description: Use when designing or reviewing who may sign what, how a signature or grant authorizes an action, and how it is revoked, retried or replayed, in wallets, signing services, delegated agents or OAuth-style grants. Not for plain login sessions with no authority over value. Custody, fees and usability of the whole product belong to money-system-safety-gate.
 ---
 
 # Signing and authorization review
@@ -37,10 +37,12 @@ A signature or a grant is a piece of authority that outlives the moment it was g
 
 ## Known errors and how to avoid them
 
-- An amended design aligned one component with a new consent rule and left two others checking the old rule. Avoid: every authorization change lists every component with a check point, and each is amended or explicitly unaffected.
-- A first fix for a mode mismatch wrote a refusal record in a mode where that record does not exist. Avoid: write each failure path per mode.
-- Retries answered from a stored receipt before checking the grant. Avoid: step 5.
-- A provider's operation id could be missing after a crash, so reconciliation was undefined. Avoid: record a request fingerprint before submitting, and rely on documented idempotency.
+These are failure patterns stated as practice.
+
+- An authorization change is applied to one component while others keep checking the old rule. Avoid: every authorization change lists every component with a check point, and each is amended or explicitly unaffected.
+- A fix written for one signing mode assumes state that only exists in that mode. Avoid: write each failure path separately per mode.
+- A retry is answered from a stored receipt before the grant is checked. Avoid: step 5.
+- Crash recovery assumes the provider always returns a durable operation id. Avoid: step 7, with the provider's idempotency checked through vendor-evidence-check.
 
 ## Stop criterion
 

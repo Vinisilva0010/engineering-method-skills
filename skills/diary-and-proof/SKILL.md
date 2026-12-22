@@ -9,7 +9,7 @@ Work survives between sessions, people and AI tools only if it is written down a
 
 ## Input needed
 
-- Three documents in a place you control: CONTEXT (state and exact messages), OPEN-ITEMS (checklist with plans), DIARY (one entry per work day).
+- Three documents in a place you are allowed to use for this work: CONTEXT (state and exact messages), OPEN-ITEMS (checklist with plans), DIARY (one entry per work day).
 - The event that just happened: an output, a report, a message, a decision.
 
 ## Steps
@@ -31,16 +31,19 @@ Work survives between sessions, people and AI tools only if it is written down a
 ## Hard rules
 
 - Never put passwords, keys, seed phrases, tokens, server addresses or private code in any of the files. Commit ids and file hashes are fine.
+- If the files live outside your employer's or client's systems, keep in them only what you are allowed to keep personally: your own messages, your own work, public records. Confidential employer or client material, including their messages, stays in their systems. When unsure, ask a lawyer before copying.
 - Exact text for messages; your reading is always labeled as yours.
 - A state is recorded when it happens, not reconstructed later from memory.
 - The diary is in your own words and your own language; the context may quote others.
 
 ## Known errors and how to avoid them
 
-- Screenshots were requested that were already recorded in the files, wasting the person's time. Avoid: step 2.
-- An open item kept old hashes after the work moved on, and a later step almost used them. Avoid: step 5 in the same turn as the change.
-- A message was drafted from a summary instead of the recipient's exact text, and repeated what they had written. Avoid: step 4.
-- A day's diary entry was written before the afternoon's work and never updated. Avoid: the end-of-day step rewrites the entry with the whole day.
+These are failure patterns stated as practice.
+
+- Someone is asked for a screenshot or output that is already recorded. Avoid: step 2.
+- An open item keeps old identifiers after the work moves on, and a later step uses them. Avoid: step 5 in the same turn as the change.
+- A reply is drafted from a summary instead of the exact text and repeats what the other person wrote. Avoid: step 4.
+- A diary entry written early in the day misses the afternoon's work. Avoid: the end-of-day step rewrites the entry with the whole day.
 
 ## Stop criterion
 
