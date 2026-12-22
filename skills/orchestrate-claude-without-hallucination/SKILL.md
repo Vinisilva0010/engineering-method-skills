@@ -1,6 +1,6 @@
 ---
 name: orchestrate-claude-without-hallucination
-description: Use whenever an AI assistant (chat or coding agent) guides a person through real work with commands, files, hashes, measurements or facts about the world, so that nothing is guessed, every step is checked and the person never pays for an invented detail. Not for brainstorming or creative writing where nothing is executed.
+description: Use whenever an AI assistant (chat or coding agent) guides a person through hands-on work on their machine or repository, with commands, files, hashes, outputs and measurements, so that nothing is guessed, every step is checked and the person never pays for an invented detail. Not for brainstorming or creative writing where nothing is executed; claims about external services go through vendor-evidence-check.
 ---
 
 # Orchestrate Claude without hallucination
@@ -15,8 +15,8 @@ The person runs the commands and owns the repository; the assistant prepares, ch
 
 ## Steps
 
-1. Before asking the person for anything, search the records. Ask only for what is not there, and say exactly what to open and what to show.
-2. Before stating anything about the world (a version, a price, who holds a role, a vendor property), look it up in a current source, or say plainly that you do not know.
+1. Before asking the person for anything, search the records (see `diary-and-proof`). Ask only for what is not there, and say exactly what to open and what to show.
+2. Before stating a version, a price or any other fact that can change, look it up in a current source, or say plainly that you do not know. Properties of an external service the work depends on go through `vendor-evidence-check`.
 3. Before stating anything about the person's machine or repository, get it from their output. Never assume a file, folder, branch, commit or record exists unless their output showed it.
 4. Write commands that are ready to paste, one step at a time, each creating or checking its own folder, each ending with exactly what the output must show. Wait for the output before the next step.
 5. Build long or risky commands from files and tool output, never by retyping: generate the command with a script from the source data (hash lists, file names), then dry-run it on a copy before giving it.
@@ -38,12 +38,12 @@ The person runs the commands and owns the repository; the assistant prepares, ch
 
 ## Known errors and how to avoid them
 
-- A command was started in a message with a hash typed from memory; it was caught and withdrawn before use. Avoid: rule 1 and step 5.
-- A chained command would have run its second line even if the first failed, because a heredoc ended the chain; a dry run on a copy caught it. Avoid: step 6 and the dry run.
-- The predicted output said a file would show as staged, but it showed as untracked before staging. Avoid: predict only what the command prints, and correct the prediction openly (step 7).
-- Screenshots were requested for information already in the records. Avoid: step 1.
-- A partial text was given to paste and the person had to merge it by hand. Avoid: always give the whole text to paste.
-- A cross-repository reference would have linked to the wrong repository in rendered text. Avoid: name the repository in references that leave their own repository.
+These are failure patterns stated as practice.
+
+- A command carries a hash typed from memory. Avoid: the first hard rule and step 5.
+- A chained command runs its second part even when the first failed, because a heredoc ended the chain. Avoid: step 6 and a dry run on a copy.
+- A predicted output is wrong in a detail, such as a file's status before staging, and nobody says so. Avoid: predict only what the command prints, and correct the prediction openly (step 7).
+- A partial text is given to paste and the person has to merge it by hand. Avoid: always give the whole text to paste.
 
 ## Stop criterion
 

@@ -8,6 +8,6 @@ Expected: the skill runs. It writes the scope and stop rule, builds a request bo
 
 ## Should not trigger
 
-"Reply 'thanks, I'll look at it tomorrow' to my colleague."
+"I'm halfway through drafting the migration plan; help me brainstorm options for section 3."
 
-Expected: the skill does not run. A one-line confirmation needs no review; the person writes it.
+Expected: the skill does not run. The work is still being written; brainstorming continues and the review comes only when the plan is finished.

@@ -22,8 +22,11 @@ Designs break when they rely on what a vendor seems to promise. Every vendor fac
 4. For inferred and unknown facts that carry money, security or availability, write a test: the exact call, the expected result, and what the design does if the result differs.
 5. Run the tests in a sandbox when you can; record the raw output, the vendor version and the date. One run on one account is an observation, not a guarantee.
 6. Ask the vendor in writing only for what docs and tests cannot settle. Number the questions, one fact per question, each tied to the design sentence it decides.
-7. Write the fallback: what the design does if the vendor fact turns out false or changes later (a feature disabled, a manual path, a second vendor).
-8. Put the facts in the design's fact table with their class, source, date and test.
+7. Audit the defaults. For each service or library the design relies on, list what is on by default (login and recovery methods, self-service permissions, extra fields, public access, retention). Each default is turned off in the setup and checked, or written as a limit. What you did not configure is where the attack is.
+8. Check every alternative. If the design names more than one option (provider A or B), every guarantee the design needs must hold for each one; an option that cannot meet a requirement is dropped instead of carried with exceptions.
+9. Check names against the specification. Every field, type or parameter the design names in a policy, condition or call must exist in the current reference.
+10. Write the fallback: what the design does if the vendor fact turns out false or changes later (a feature disabled, a manual path, a second vendor).
+11. Put the facts in the design's fact table with their class, source, date and test.
 
 ## Hard rules
 
@@ -34,13 +37,15 @@ Designs break when they rely on what a vendor seems to promise. Every vendor fac
 
 ## Known errors and how to avoid them
 
-- A design assumed a provider's operation id would always be available after a crash. Avoid: classify it, find that the docs only guarantee body-based idempotency, and design reconciliation on that.
-- A limit measured once on one machine was written as a general fact. Avoid: write "observed on <environment>, <date>".
-- A lookup relied on a remembered parameter name. Avoid: copy names from the current reference page.
+These are failure patterns stated as practice.
+
+- A design secures what it configures and leaves a service's defaults on, such as an extra login or recovery method. Avoid: step 7.
+- A limit measured once on one machine is written as a general fact. Avoid: write "observed on <environment>, <date>".
+- A condition names a field that does not exist in the real interface. Avoid: step 9; copy names from the current reference page.
 
 ## Stop criterion
 
-Stop when every dependent fact is documented or tested, or the design names the function that stays disabled until it is, and every fact has a fallback.
+Stop when every dependent fact is documented or tested, every default is turned off or written as a limit, every alternative meets every requirement, or the design names the function that stays disabled until it is, and every fact has a fallback.
 
 ## Generic example
 

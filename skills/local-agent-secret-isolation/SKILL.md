@@ -1,6 +1,6 @@
 ---
 name: local-agent-secret-isolation
-description: Use when a key, signer or other secret must stay out of reach of an AI agent or other untrusted program running on the same computer, to design the isolation and attack-test it. Not for secrets kept only on a server the agent never runs on.
+description: Use when a key, signer or other secret must stay out of reach of an AI agent or other untrusted program running on the same computer, to design the isolation and attack-test it. Not for secrets kept only on a server the agent never runs on. What the secret may authorize belongs to signing-authorization-review.
 ---
 
 # Local agent secret isolation
@@ -37,9 +37,11 @@ An AI agent on your computer runs with whatever your account can do. If a secret
 
 ## Known errors and how to avoid them
 
-- A group-id collision made a container engine's socket reachable by the agent, which equals administrator power. Avoid: step 5 allowlist and step 9 socket sweep.
-- A network restriction looked active but silently did nothing on a kernel without the needed support. Avoid: the launch-time self-test of step 7.
-- A test passed because the service refused for the wrong reason, or ran before the service finished starting. Avoid: check the refusal reason and wait for the service's own start log line.
+These are failure patterns stated as practice.
+
+- A group-id collision makes a container engine's socket reachable by the agent, which equals administrator power. Avoid: step 5 allowlist and step 9 socket sweep.
+- A network restriction looks active but silently does nothing on a kernel without the needed support. Avoid: the launch-time self-test of step 7.
+- A test passes because the service refused for the wrong reason, or ran before the service finished starting. Avoid: check the refusal reason and wait for the service's own start log line.
 
 ## Stop criterion
 
